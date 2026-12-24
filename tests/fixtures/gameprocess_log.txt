@@ -1,0 +1,17 @@
+[2026-09-14 20:21:02] AppID 3314790 adding PID 29400 as a tracked process ""C:\Program Files (x86)\Steam\steamapps\common\CloverPit\CloverPit.exe""
+[2026-09-14 20:21:02] SSGL: InternalUpdateClientGame indicates change to games list
+[2026-09-14 20:21:03] AppID 3314790 adding PID 25276 as a tracked process ""C:\Program Files (x86)\Steam\steamapps\common\CloverPit\UnityCrashHandler64.exe" --attach 29400 2686678863872"
+[2026-09-14 20:21:05] SSGL: InternalUpdateClientGame indicates change to games list
+[2026-09-14 22:20:20] AppID 3314790 no longer tracking PID 25276, exit code 0
+[2026-09-14 22:20:20] AppID 3314790 no longer tracking PID 29400, exit code 0
+[2026-09-14 22:20:20] Remove 3314790 from running list
+
+
+[2026-09-14 22:43:40] Client version: 1788652215
+[2026-09-14 22:43:40] SSGL: UI mode (0->7)
+[2026-10-01 20:11:37] AppID 4358690 adding PID 13852 as a tracked process ""C:\Program Files (x86)\Steam\steamapps\common\Graveyard Keeper 2\GraveyardKeeper2.exe""
+[2026-10-01 20:11:37] AppID 4358690 adding PID 34132 as a tracked process ""C:\Program Files (x86)\Steam\steamapps\common\Graveyard Keeper 2\UnityCrashHandler64.exe" --attach 13852 1870689931264"
+[2026-10-01 20:12:38] SSGL: change [4358690] PCT -1->31
+[2026-10-01 22:31:38] AppID 4358690 no longer tracking PID 34132, exit code 0
+[2026-10-01 22:31:38] AppID 4358690 no longer tracking PID 13852, exit code 0
+[2026-10-01 22:31:38] Remove 4358690 from running list

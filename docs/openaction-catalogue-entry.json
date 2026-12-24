@@ -1,0 +1,7 @@
+"com.captaincooklp.steamvolume": {
+  "name": "GameFader",
+  "author": "CaptainCookLP",
+  "repository": "https://github.com/CaptainCookLP/opendeck",
+  "description": "Dial controls the volume of the currently running Steam game (Windows)",
+  "flags": { "ai_assisted": true }
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GameFader</title>
+<style>
+  /* Gemeinsamer Stil der Einstellungen, in allen Plugins gleich */
+  body { font: 13px system-ui, sans-serif; background: #2d2d2d; color: #c3cad6; margin: 0; }
+  section { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+  section + section { border-top: 1px solid #4a4d55; }
+  h2 { margin: 0; font-size: 13px; font-weight: 700; color: #f2f4f7; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  input:not([type=checkbox], [type=color]), select, button { width: 100%; min-height: 34px; box-sizing: border-box; padding: 6px 10px; border: 1px solid #667085; border-radius: 6px; background: #1f2127; color: #f2f4f7; font: inherit; }
+  button { background: #175cd3; border-color: #175cd3; color: #fff; font-weight: 600; cursor: pointer; }
+  button:hover { background: #1f6be8; }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 2px solid #84adff; outline-offset: 1px; }
+  a { color: #84adff; }
+  .check { display: flex; align-items: center; gap: 8px; }
+  .check input { width: 16px; height: 16px; margin: 0; accent-color: #84adff; }
+  .range { display: flex; align-items: center; gap: 8px; min-height: 34px; }
+  .range input[type=color] { width: 36px; height: 28px; padding: 2px; box-sizing: border-box; background: #1f2127; border: 1px solid #667085; border-radius: 6px; }
+  .range input[type=number] { width: 64px; }
+  .range span { min-width: 52px; }
+  .hint, .status { font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+  .hint { color: #a9b1bf; }
+  .status { display: flex; align-items: baseline; gap: 8px; }
+  .status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #98a2b3; }
+  .status.ok::before { background: #32d583; }
+  .status.fail::before { background: #f97066; }
+  .status:empty { display: none; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  ul:empty { display: none; }
+  li { display: flex; justify-content: space-between; gap: 8px; }
+  li .name { overflow-wrap: anywhere; }
+  li b { white-space: nowrap; color: #f2f4f7; }
+  li.none, li.none b { color: #a9b1bf; font-weight: 400; }
+</style>
+</head>
+<body>
+  <section>
+    <h2>Steam</h2>
+    <div class="field">
+      <label for="steamPath" data-i18n="steam_folder"></label>
+      <input type="text" id="steamPath" placeholder="D:\Games\Steam" spellcheck="false">
+    </div>
+    <button id="check" data-i18n="check"></button>
+    <div id="status" class="status" role="status"></div>
+    <div id="game" class="status"></div>
+  </section>
+  <section>
+    <h2 data-i18n="dial"></h2>
+    <div class="field">
+      <label for="step" data-i18n="step"></label>
+      <select id="step">
+        <option value="1">1 %</option><option value="2">2 %</option>
+        <option value="5" selected>5 %</option><option value="10">10 %</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="press" data-i18n="press"></label>
+      <select id="press">
+        <option value="mute" data-i18n="press_mute"></option>
+        <option value="none" data-i18n="press_none"></option>
+      </select>
+    </div>
+  </section>
+  <section>
+    <h2 data-i18n="display"></h2>
+    <label class="check"><input type="checkbox" id="showIcon"> <span data-i18n="show_icon"></span></label>
+  </section>
+
+<script>
+// Sprachen wie in OpenDeck (translations/): en, de, ko, pt_BR, sv, uk. Fallback: en.
+const I18N = {
+  en: { steam_folder: 'Steam folder (empty = automatic)', check: 'Check',
+        dial: 'Dial', display: 'Display', step: 'Step per notch', press: 'Press', press_mute: 'Toggle mute', press_none: 'Nothing', show_icon: 'Show game icon',
+        status_ok: 'Steam folder found', status_invalid: 'No valid Steam folder (steamapps or logs missing)',
+        status_nolog: 'Steam folder found, but no gameprocess_log.txt – using the registry',
+        game_none: 'No game detected', game_log: 'Game: {name} (source: log)', game_registry: 'Game: {name} (source: registry)',
+        auto: 'detected automatically' },
+  de: { steam_folder: 'Steam-Ordner (leer = automatisch)', check: 'Prüfen',
+        dial: 'Drehregler', display: 'Anzeige', step: 'Schrittweite pro Raster', press: 'Drücken', press_mute: 'Stumm an/aus', press_none: 'Nichts', show_icon: 'Spiel-Icon anzeigen',
+        status_ok: 'Steam-Ordner gefunden', status_invalid: 'Kein gültiger Steam-Ordner (steamapps oder logs fehlt)',
+        status_nolog: 'Steam-Ordner gefunden, aber kein gameprocess_log.txt – nutze die Registry',
+        game_none: 'Kein Spiel erkannt', game_log: 'Spiel: {name} (Quelle: Log)', game_registry: 'Spiel: {name} (Quelle: Registry)',
+        auto: 'automatisch erkannt' },
+  ko: { steam_folder: 'Steam 폴더 (비워 두면 자동)', check: '확인',
+        dial: '다이얼', display: '표시', step: '눈금당 변경량', press: '누르기', press_mute: '음소거 전환', press_none: '동작 없음', show_icon: '게임 아이콘 표시',
+        status_ok: 'Steam 폴더를 찾았습니다', status_invalid: '유효한 Steam 폴더가 아닙니다 (steamapps 또는 logs 없음)',
+        status_nolog: 'Steam 폴더를 찾았지만 gameprocess_log.txt가 없어 레지스트리를 사용합니다',
+        game_none: '감지된 게임 없음', game_log: '게임: {name} (출처: 로그)', game_registry: '게임: {name} (출처: 레지스트리)',
+        auto: '자동으로 감지됨' },
+  pt_BR: { steam_folder: 'Pasta do Steam (vazio = automático)', check: 'Verificar',
+        dial: 'Botão giratório', display: 'Exibição', step: 'Passo por clique', press: 'Pressionar', press_mute: 'Alternar mudo', press_none: 'Nada', show_icon: 'Mostrar ícone do jogo',
+        status_ok: 'Pasta do Steam encontrada', status_invalid: 'Pasta do Steam inválida (steamapps ou logs ausente)',
+        status_nolog: 'Pasta do Steam encontrada, mas sem gameprocess_log.txt – usando o registro',
+        game_none: 'Nenhum jogo detectado', game_log: 'Jogo: {name} (fonte: log)', game_registry: 'Jogo: {name} (fonte: registro)',
+        auto: 'detectada automaticamente' },
+  sv: { steam_folder: 'Steam-mapp (tom = automatisk)', check: 'Kontrollera',
+        dial: 'Vred', display: 'Visning', step: 'Steg per klick', press: 'Tryck', press_mute: 'Växla ljud av', press_none: 'Ingenting', show_icon: 'Visa spelikon',
+        status_ok: 'Steam-mappen hittades', status_invalid: 'Ingen giltig Steam-mapp (steamapps eller logs saknas)',
+        status_nolog: 'Steam-mappen hittades, men ingen gameprocess_log.txt – använder registret',
+        game_none: 'Inget spel hittat', game_log: 'Spel: {name} (källa: logg)', game_registry: 'Spel: {name} (källa: register)',
+        auto: 'automatiskt hittad' },
+  uk: { steam_folder: 'Папка Steam (порожньо = автоматично)', check: 'Перевірити',
+        dial: 'Регулятор', display: 'Відображення', step: 'Крок на поділку', press: 'Натискання', press_mute: 'Вимкнути/увімкнути звук', press_none: 'Нічого', show_icon: 'Показувати іконку гри',
+        status_ok: 'Папку Steam знайдено', status_invalid: 'Недійсна папка Steam (немає steamapps або logs)',
+        status_nolog: 'Папку Steam знайдено, але немає gameprocess_log.txt – використовується реєстр',
+        game_none: 'Гру не виявлено', game_log: 'Гра: {name} (джерело: журнал)', game_registry: 'Гра: {name} (джерело: реєстр)',
+        auto: 'виявлено автоматично' },
+};
+
+function pickLang(code) {
+  const c = String(code || '').toLowerCase().replace('-', '_');
+  const base = c.split('_')[0];
+  return { de: 'de', ko: 'ko', pt: 'pt_BR', sv: 'sv', uk: 'uk' }[base] || 'en';
+}
+let T = I18N.en;
+const $ = id => document.getElementById(id);
+const tr = (k, vars = {}) => (T[k] || I18N.en[k] || k).replace(/\{(\w+)\}/g, (_, n) => vars[n] ?? '');
+
+function applyLang(code) {
+  const l = pickLang(code);
+  T = I18N[l];
+  document.documentElement.lang = l.replace('_', '-');
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = tr(e.dataset.i18n); });
+}
+
+let ws, ctx, action, settings = {};
+let autoPath = ''; // automatisch erkannter Pfad, der im Textfeld steht (wird nicht als Einstellung gespeichert)
+
+function connectElgatoStreamDeckSocket(port, inUUID, registerEvent, info, actionInfo) {
+  ctx = inUUID;
+  if (/Linux/.test(navigator.userAgent)) $('steamPath').placeholder = '/home/user/.local/share/Steam';
+  let lang = navigator.language;
+  try { lang = JSON.parse(info).application.language || lang; } catch (e) {}
+  const ai = JSON.parse(actionInfo);
+  action = ai.action;
+  settings = ai.payload.settings || {};
+  applyLang(lang);
+  $('steamPath').value = settings.steamPath || '';
+  $('step').value = settings.step || 5;
+  $('press').value = settings.press || 'mute';
+  $('showIcon').checked = settings.showIcon !== false;
+  ws = new WebSocket('ws://127.0.0.1:' + port);
+  ws.onopen = () => { ws.send(JSON.stringify({ event: registerEvent, uuid: ctx })); check(); };
+  ws.onmessage = e => handle(JSON.parse(e.data));
+}
+
+function handle(m) {
+  if (m.event !== 'sendToPropertyInspector') return;
+  const p = m.payload;
+  // Standardordner automatisch ins Textfeld uebernehmen, solange es leer ist
+  if (p.ok && p.auto && !$('steamPath').value.trim()) {
+    autoPath = p.path;
+    $('steamPath').value = p.path;
+  }
+  const isAuto = p.ok && $('steamPath').value.trim() === autoPath && autoPath !== '';
+  $('status').textContent = tr('status_' + p.status) + (isAuto ? ' (' + tr('auto') + ')' : '');
+  $('status').className = 'status ' + (p.ok ? 'ok' : 'fail');
+  $('game').className = 'status' + (p.game ? ' ok' : '');
+  $('game').textContent = p.game ? tr('game_' + p.game.source, { name: p.game.name }) : tr('game_none');
+}
+
+function save() {
+  let path = $('steamPath').value.trim();
+  if (path === autoPath) path = ''; // automatisch erkannter Pfad bleibt "automatisch"
+  settings = { steamPath: path, step: +$('step').value, press: $('press').value, showIcon: $('showIcon').checked };
+  ws.send(JSON.stringify({ event: 'setSettings', context: ctx, payload: settings }));
+}
+function check() {
+  let path = $('steamPath').value.trim();
+  if (path === autoPath) path = '';
+  ws.send(JSON.stringify({ event: 'sendToPlugin', action, context: ctx, payload: { cmd: 'check', steamPath: path } }));
+}
+['steamPath', 'step', 'press', 'showIcon'].forEach(id => $(id).addEventListener('change', () => { save(); check(); }));
+$('check').addEventListener('click', check);
+applyLang(navigator.language);
+</script>
+</body>
+</html>

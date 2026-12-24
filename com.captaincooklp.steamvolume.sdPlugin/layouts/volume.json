@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "com.captaincooklp.steamvolume.volume",
+  "items": [
+    { "key": "background", "type": "pixmap", "rect": [0, 0, 200, 100] },
+    { "key": "icon", "type": "pixmap", "rect": [10, 8, 22, 22], "zOrder": 1 },
+    { "key": "label", "type": "text", "rect": [38, 7, 130, 24], "zOrder": 1, "font": { "size": 14, "weight": 600 }, "alignment": "left", "color": "#c3cad6", "text-overflow": "ellipsis", "value": "" },
+    { "key": "state", "type": "pixmap", "rect": [172, 10, 18, 18], "zOrder": 1, "enabled": false },
+    { "key": "value", "type": "text", "rect": [10, 33, 180, 36], "zOrder": 1, "font": { "size": 26, "weight": 700 }, "alignment": "left", "text-overflow": "ellipsis", "value": "" },
+    { "key": "message", "type": "text", "rect": [10, 38, 180, 30], "zOrder": 2, "font": { "size": 16, "weight": 600 }, "alignment": "left", "color": "#c3cad6", "text-overflow": "ellipsis", "value": "", "enabled": false },
+    { "key": "bar", "type": "bar", "rect": [10, 72, 180, 8], "zOrder": 1, "subtype": 4, "border_w": 0, "bar_bg_c": "#344054", "bar_fill_c": "#84adff", "value": 0 }
+  ]
+}

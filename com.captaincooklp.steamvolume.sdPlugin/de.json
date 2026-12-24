@@ -1,0 +1,8 @@
+{
+  "Name": "GameFader",
+  "Description": "Drehregler steuert die Lautstärke des aktuell laufenden Steam-Spiels.",
+  "com.captaincooklp.steamvolume.gamevolume": {
+    "Name": "Spiel-Lautstärke",
+    "Tooltip": "Drehen: Lautstärke des laufenden Steam-Spiels. Drücken: Stumm."
+  }
+}

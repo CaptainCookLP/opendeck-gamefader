@@ -1,0 +1,8 @@
+{
+  "Name": "GameFader",
+  "Description": "Ratten styr volymen för det Steam-spel som körs just nu.",
+  "com.captaincooklp.steamvolume.gamevolume": {
+    "Name": "Spelvolym",
+    "Tooltip": "Vrid: volym för det Steam-spel som körs. Tryck: ljud av."
+  }
+}
