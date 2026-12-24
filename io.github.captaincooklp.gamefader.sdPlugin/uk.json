@@ -1,7 +1,7 @@
 {
   "Name": "GameFader",
   "Description": "Диск керує гучністю гри Steam, яка зараз запущена.",
-  "com.captaincooklp.steamvolume.gamevolume": {
+  "io.github.captaincooklp.gamefader.gamevolume": {
     "Name": "Гучність гри",
     "Tooltip": "Обертання: гучність запущеної гри Steam. Натискання: вимкнути звук."
   }

@@ -1,6 +1,6 @@
 {
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
-  "id": "com.captaincooklp.steamvolume.volume",
+  "id": "io.github.captaincooklp.gamefader.volume",
   "items": [
     { "key": "background", "type": "pixmap", "rect": [0, 0, 200, 100] },
     { "key": "icon", "type": "pixmap", "rect": [10, 8, 22, 22], "zOrder": 1 },

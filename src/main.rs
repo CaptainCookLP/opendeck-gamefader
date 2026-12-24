@@ -16,7 +16,7 @@ use std::net::TcpStream;
 use std::time::{Duration, Instant};
 use tungstenite::{stream::MaybeTlsStream, Message, WebSocket};
 
-const ACTION_UUID: &str = "com.captaincooklp.steamvolume.gamevolume";
+const ACTION_UUID: &str = "io.github.captaincooklp.gamefader.gamevolume";
 
 #[derive(Clone)]
 struct Cfg {

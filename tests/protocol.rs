@@ -7,7 +7,7 @@ use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 use tungstenite::{accept, Message};
 
-const ACTION: &str = "com.captaincooklp.steamvolume.gamevolume";
+const ACTION: &str = "io.github.captaincooklp.gamefader.gamevolume";
 
 struct Kill(Child);
 impl Drop for Kill {

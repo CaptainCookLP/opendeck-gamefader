@@ -1,7 +1,7 @@
 {
   "Name": "GameFader",
   "Description": "O botão giratório controla o volume do jogo do Steam em execução.",
-  "com.captaincooklp.steamvolume.gamevolume": {
+  "io.github.captaincooklp.gamefader.gamevolume": {
     "Name": "Volume do jogo",
     "Tooltip": "Girar: volume do jogo do Steam em execução. Pressionar: mudo."
   }

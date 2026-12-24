@@ -1,7 +1,7 @@
 {
   "Name": "GameFader",
   "Description": "다이얼로 현재 실행 중인 Steam 게임의 볼륨을 조절합니다.",
-  "com.captaincooklp.steamvolume.gamevolume": {
+  "io.github.captaincooklp.gamefader.gamevolume": {
     "Name": "게임 볼륨",
     "Tooltip": "돌리기: 실행 중인 Steam 게임의 볼륨. 누르기: 음소거."
   }

@@ -1,7 +1,7 @@
 {
   "Name": "GameFader",
   "Description": "Dial controls the volume of the currently running Steam game.",
-  "com.captaincooklp.steamvolume.gamevolume": {
+  "io.github.captaincooklp.gamefader.gamevolume": {
     "Name": "Game volume",
     "Tooltip": "Turn: volume of the running Steam game. Press: mute."
   }

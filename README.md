@@ -1,6 +1,6 @@
 # GameFader
 
-*Formerly SteamVolume. The folder, tags and plugin ID keep the old name.*
+*Formerly SteamVolume. The folder and tags keep the old name. It has a new plugin ID since v0.4.0, so OpenDeck treats it as a new plugin: add its actions to your keys again, then remove the old version.*
 
 OpenDeck plugin: a dial controls the volume of the **Steam game that is currently running**.
 Developed for the STREONOR Stream Controller S10 (Pro), works with any device that OpenDeck reports as an encoder.
@@ -26,7 +26,7 @@ The same as OpenDeck itself: English, German, Korean, Portuguese (Brazil), Swedi
 Because of its own display layout, the plugin requires OpenDeck 2.14 or later (devices from device plugins, e.g. Ajazz), or 2.13 or later for the Stream Deck +.
 
 1. Download `GameFader-vX.Y.Z.zip` from the [releases](https://github.com/CaptainCookLP/opendeck/releases?q=steamvolume) (tags `steamvolume-vX.Y.Z`; test builds: Actions → *GameFader CI* → Artifacts).
-2. OpenDeck → Plugins → *Install from file* (or copy the folder `com.captaincooklp.steamvolume.sdPlugin` into the OpenDeck plugin folder).
+2. OpenDeck → Plugins → *Install from file* (or copy the folder `io.github.captaincooklp.gamefader.sdPlugin` into the OpenDeck plugin folder).
 3. Drag the **Game volume** action onto a dial.
 
 ### Linux requirements
@@ -39,7 +39,7 @@ Because of its own display layout, the plugin requires OpenDeck 2.14 or later (d
 cargo test
 cargo build --release   # on Windows: steamvolume.exe, on Linux: steamvolume
 ```
-The folder `com.captaincooklp.steamvolume.sdPlugin` plus `steamvolume.exe` and `steamvolume` makes up the plugin.
+The folder `io.github.captaincooklp.gamefader.sdPlugin` plus `steamvolume.exe` and `steamvolume` makes up the plugin.
 
 ## Status / notes
 - Alpha. The audio integration (Windows and Linux) and the interaction with OpenDeck have not been tested on real hardware yet.
@@ -57,7 +57,7 @@ The plugin lives in the monorepo [CaptainCookLP/opendeck](https://github.com/Cap
 ## Publishing in the OpenAction catalogue
 Prepared according to [OpenActionAPI/plugins](https://github.com/OpenActionAPI/plugins#submitting-a-plugin):
 - Entry for `catalogue.json`: `docs/openaction-catalogue-entry.json` (key = bundle ID, `name`/`author` as in the manifest, `ai_assisted: true`).
-- Catalogue icon: `docs/com.captaincooklp.steamvolume.png` (512 px, same as `icons/plugin@2x.png`).
+- Catalogue icon: `docs/io.github.captaincooklp.gamefader.png` (512 px, same as `icons/plugin@2x.png`).
 - Requirements in the GitHub repo: topic `openaction`, repo description identical to `description` in the entry, at least one release with `GameFader-vX.Y.Z.zip`.
 
 *Note: This plugin was developed with the help of AI (Claude).*

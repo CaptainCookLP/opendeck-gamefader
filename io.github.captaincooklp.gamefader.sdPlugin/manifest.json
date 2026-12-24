@@ -1,9 +1,9 @@
 {
   "Name": "GameFader",
-  "Version": "0.3.0.0",
+  "Version": "0.4.0.0",
   "Author": "CaptainCookLP",
   "Description": "Drehregler steuert die Lautstärke des aktuell laufenden Steam-Spiels.",
-  "UUID": "com.captaincooklp.steamvolume",
+  "UUID": "io.github.captaincooklp.gamefader",
   "Icon": "icons/plugin",
   "Category": "GameFader",
   "CategoryIcon": "icons/plugin",
@@ -18,7 +18,7 @@
   ],
   "Actions": [
     {
-      "UUID": "com.captaincooklp.steamvolume.gamevolume",
+      "UUID": "io.github.captaincooklp.gamefader.gamevolume",
       "Name": "Spiel-Lautstärke",
       "Tooltip": "Drehen: Lautstärke des laufenden Steam-Spiels. Drücken: Stumm.",
       "Icon": "icons/action",

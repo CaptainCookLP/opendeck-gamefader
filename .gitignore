@@ -1,4 +1,4 @@
 /target
 *.zip
-com.captaincooklp.steamvolume.sdPlugin/steamvolume.exe
-com.captaincooklp.steamvolume.sdPlugin/steamvolume
+io.github.captaincooklp.gamefader.sdPlugin/steamvolume.exe
+io.github.captaincooklp.gamefader.sdPlugin/steamvolume
